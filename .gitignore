@@ -13,3 +13,6 @@ aur/
 .planning/
 .worktrees/
 .lazytail/
+
+# Nix build output.
+result

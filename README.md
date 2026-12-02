@@ -18,6 +18,18 @@ That's it! The script auto-detects your OS and architecture, downloads the lates
 <details>
 <summary>Alternative installation methods</summary>
 
+### Nix
+
+The repository is its own flake. The trantor host (`/etc/nixos`) consumes `package.nix` through
+`final.callPackage` against its own package set, so the binary builds against the nixpkgs the
+running system uses.
+
+```sh
+nix build .#default
+nix flake check           # builds the viewer and checks the CLI surface
+nix develop               # cargo, clippy, rustfmt, rust-analyzer
+```
+
 ### Custom install directory
 
 ```bash
